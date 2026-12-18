@@ -5,7 +5,16 @@
 West Cork, Ireland · EU citizen · Open to relocation<br>
 [Email](mailto:mousomer@gmail.com) · [LinkedIn](https://www.linkedin.com/in/mousomer/) · [GitHub](https://github.com/mousomer)
 
-I’ve spent 18+ years developing algorithms for imaging and video. At Ravin AI, I built a system that reconstructed hundreds of vehicles a day from phone and CCTV images. My work at Shutterfly led to 11 granted US patents as sole inventor.
+I’ve spent 18+ years developing algorithms for imaging and video. At Ravin AI, I built a system that reconstructed hundreds of vehicles a day from phone and CCTV images. I’m the sole inventor on 11 US patents granted to Shutterfly for photo selection and pattern recognition.
+
+## Harness engineering for coding agents · Independent work
+
+I build tools that help Codex and Claude Code find relevant code, follow project instructions and verify changes against the latest task requirements.
+
+- **Canonical Harness** — Built reusable workflows that select project instructions and run checks in continuous integration. Designed reports that distinguish a failed check from one that never ran or covered only part of the task.
+- **Delegated tasks** — Built a tool that records which files an agent may change and which checks it must run. When the scope changes, the tool requires a fresh acknowledgement and new test results before review.
+- **Code search** — Built a local index of source files and compared exact lookup with BM25 ranking on fixed Git snapshots. Measured where relevant results appeared in the list shown to the agent.
+- **Harness Observatory** — Built a local analysis pipeline that connects Codex and Claude Code session records to Git revisions, project instructions and CI results. Used DuckDB and Parquet to study when agents consulted relevant guidance and when people intervened. Compared ways of delivering instructions in separate controlled trials.
 
 ## Technical skills
 
@@ -26,13 +35,11 @@ I’ve spent 18+ years developing algorithms for imaging and video. At Ravin AI,
 
 ## Professional experience
 
-### INGINIVIEW Limited | Contracting and research consulting
-
-- Delivered consulting services through INGINIVIEW Limited to Raizor and, for the final three years of the engagement, Ravin AI. The client roles below describe the corresponding technical responsibilities and achievements.
+**INGINIVIEW Limited** was my contracting company for Raizor and the final three years at Ravin AI.
 
 ### Raizor | Senior Director of Engineering | Feb 2026 – Nov 2026
 
-Hands-on individual contributor responsible for ML evaluation, quality criteria and performance optimisation in a small engineering team. Contracted through INGINIVIEW Limited.
+Hands-on individual contributor responsible for ML evaluation, quality criteria and performance optimisation in a small engineering team.
 
 - Built automated tools to compare image quality across model versions and flag regressions.
 - Set acceptance criteria for model changes and ruled out faster alternatives that degraded image quality.
@@ -44,7 +51,7 @@ Hands-on individual contributor responsible for ML evaluation, quality criteria 
 
 ### Ravin AI | Senior Research Engineer | Nov 2019 – Oct 2025
 
-Vehicle reconstruction and insurance claims modelling. Worked remotely from Ireland from 2022. The final three years of the engagement were contracted through INGINIVIEW Limited.
+Vehicle reconstruction and insurance claims modelling. Worked remotely from Ireland from 2022.
 
 - Owned the research, design, implementation and production deployment of a 3D reconstruction system that processed hundreds of vehicles daily from phone and CCTV imagery.
 - Developed original feature-matching algorithms for reflective vehicle surfaces where standard OpenCV methods proved unreliable.
@@ -130,18 +137,6 @@ Computer vision, machine learning and business intelligence for photo albums and
 - Used Codex and Claude to assist implementation and refactoring, checking generated changes against automated regression tests.
 - Investigated how boundary identifications affect movement and rotation on discrete surfaces, including the sphere and real projective plane.
 
-### Canonical Harness | Development tools and AI-assisted engineering
-
-- Built reusable workflows for Codex and Claude that route tasks to relevant repository instructions and run automated checks in continuous integration.
-- Defined how validators report findings, incomplete checks and execution failures so callers can distinguish successful validation from missing coverage.
-- Designed rules for delegating work to coding agents and checking whether the required project instructions reached each task.
-
-### Harness Observatory | Empirical evaluation of coding agents
-
-- Analysed coding-agent transcripts to determine when repository instructions applied, whether agents read them and when human intervention was needed.
-- Ran controlled comparisons of instruction delivery approaches and measured differences in how often agents consulted project guidance.
-- Structured session and evaluation data in DuckDB and Parquet for repeatable analysis across coding tools.
-
 ### Wavelet coding research | Independent extension of earlier work
 
 - Evaluated non-dyadic zerotree coding using paired comparisons of alternative wavelet coding configurations.
@@ -172,7 +167,7 @@ Developed patented SVM training methods that evaluate individual examples by the
 
 ### Grant register
 
-Inventor of record · Omer Moshe Moussaffi. Dates are grant dates.
+Inventor of record · [Omer Moshe Moussaffi](https://patents.justia.com/inventor/omer-moshe-moussaffi). Dates are grant dates.
 
 | US grant | Granted | Title |
 |---|---|---|
