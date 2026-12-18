@@ -22,7 +22,7 @@ I’ve spent 18+ years developing algorithms for imaging and video. At Ravin AI,
 | Software and infrastructure | Linux, Ubuntu, Make, Git, Docker, AWS, automated testing, continuous integration |
 | Data processing | SQL, Scala, Apache Spark, PySpark SQL, R |
 | AI-assisted development | Codex, Claude, task routing, executable checks, deterministic replay, cross-language tests |
-| S12 | Additional experience | Multithreading, multiprocessing, Prolog, SPSS, game theory, social choice theory, mathematical finance |
+| Additional experience | Multithreading, multiprocessing, Prolog, SPSS, game theory, social choice theory, mathematical finance |
 
 ## Professional experience
 
