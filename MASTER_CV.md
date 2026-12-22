@@ -5,7 +5,7 @@
 West Cork, Ireland · EU citizen · Open to relocation<br>
 [Email](mailto:mousomer@gmail.com) · [LinkedIn](https://www.linkedin.com/in/mousomer/) · [GitHub](https://github.com/mousomer)
 
-I’ve spent 18+ years developing algorithms for computer vision, machine learning and video compression. At Ravin AI, I owned the development and operation of a 3D reconstruction system that processed hundreds of vehicles a day from phone and CCTV imagery. I’m the sole inventor on 11 US patents granted to Shutterfly for photo selection and pattern recognition.
+I’ve spent 18+ years developing algorithms for computer vision, machine learning and video compression. At Ravin AI, I owned the development and operation of a system that reconstructed vehicles in 3D from phone and CCTV imagery. I’m the sole inventor on 11 US patents granted to Shutterfly for photo selection and pattern recognition.
 
 ## Professional experience
 
@@ -20,22 +20,22 @@ Hands-on individual contributor responsible for ML evaluation, quality criteria 
 - Built an evaluation toolkit for high-resolution background removal and alpha matting. Compared foreground segmentation methods on matched images, restoring the original image geometry and excluding padding introduced during resizing.
 - Designed reproducible test sets across scene types, group sizes and image resolutions. Limited repeated examples from the same source to broaden coverage of difficult cases.
 - Automated regression checks for whole images and selected regions, measuring boundary accuracy and transparency errors against reference mattes. Used synthetic defects to test whether a quality score ranked increasingly damaged versions of the same image in the expected order.
-- Built a prototype that combined image-quality metrics using ridge regression. Grouped related images by source in cross-validation and implemented a separate ranking check on held-out images.
+- Prototyped a composite image-quality score using ridge regression. Grouped related images by source during cross-validation and checked whether the score ranked levels of degradation correctly on held-out images.
 - Built a blinded A/B review tool that recorded separate judgements for whole images and local defects. Reviewers could flag a damaged edge even when they preferred the image overall.
 
 #### Model selection and research
 
-- Set acceptance criteria for preserving fine structures that contributed little to whole-image scores. Rejected faster alternatives when local comparisons revealed visible losses.
-- Investigated a resizing change that improved average boundary accuracy but introduced false foreground in a difficult case. Recommended retaining the existing default.
-- Tested whether a vision-language model could select missing foreground objects from candidate masks. Repeating an input gave consistent selections, yet changing arbitrary mask identifiers altered some choices. Recommended against automatic selection.
+- Set acceptance criteria for fine image detail that contributed little to whole-image scores. Rejected faster alternatives when local comparisons revealed visible losses.
+- Recommended keeping the existing resizing method after an alternative improved average boundary accuracy but misclassified background as foreground in a difficult case.
+- Tested a vision-language model for selecting candidate masks. Repeated runs gave consistent results, but changing only the mask identifiers changed some selections. Recommended against automating selection.
 
 #### Performance and reliability
 
-- Profiled a production image inference pipeline by stage and added request-level diagnostics for synchronous image inference APIs. Compared GPU precision and compilation options using per-image latency and output quality.
-- Optimised post-processing and removed redundant image conversions and preprocessing steps. Comparative tests showed lower end-to-end processing time with image quality preserved.
-- Modelled processing time as a function of image resolution and processing path. Used the expected mix of workloads to estimate capacity and distinguish measured costs from proposed savings.
-- Traced a risk of silent image degradation to incomplete model initialisation under GPU memory pressure. Prevented caching of partially initialised models and added recovery tests for successive requests.
-- Reproduced image rotation errors and distinguished failures in decoding from stale orientation metadata on export. Tested a proposed fix across image formats and orientation changes.
+- Profiled a production image inference pipeline by stage and added request-level diagnostics. Compared GPU configurations using per-image latency and output quality.
+- Optimised post-processing and removed redundant image conversions. Measured lower end-to-end processing times on a second set of images in the same resolution range. Checked output agreement in a separate test.
+- Modelled processing time by image resolution and processing path to estimate capacity for different workloads. Kept projected savings separate from measured costs.
+- Traced a risk of silent image degradation to incomplete model initialisation under memory pressure. Prevented partially initialised models from entering the cache and tested recovery on subsequent requests.
+- Distinguished image decoding errors from stale orientation metadata on export and tested a proposed fix across image formats.
 
 ### Ravin AI | Senior Research Engineer | Nov 2019 – Oct 2025
 
@@ -43,27 +43,33 @@ Developed vehicle reconstruction and insurance claims models in Python on AWS. B
 
 #### Production ownership
 
-- Owned the research, mathematical design, algorithm development, implementation and production deployment of a 3D reconstruction system that processed hundreds of vehicles daily from mobile phones and CCTV cameras.
+- Owned the research, mathematical design, implementation and production deployment of a system that reconstructed vehicles in 3D from mobile phone and CCTV imagery.
 - Managed monitoring, incident response and ongoing maintenance for the vehicle reconstruction system.
-- Adapted the modelling service to run image-based and 3D modelling independently during migration. Added timeout handling for individual views.
-- Integrated shared asynchronous storage into image preparation and rendering, replacing separate upload threads for individual images.
-- Assessed vehicle damage in collaboration with external partners.
 
 #### Multi-view geometry and visibility
 
+- Traced oversized projections of vehicle parts to hidden geometry that 2D maps could not distinguish. Replaced the maps with a 3D visibility model that precomputed which points on each component were visible from sampled camera angles. Projecting only those points made reconstruction viable.
 - Implemented and refined camera calibration, homographies, camera pose estimation, feature correspondence, triangulation and bundle adjustment across multi-view reconstruction work.
 - Built tools to prepare 3D point clouds for individual vehicle components and rescale vehicle models using physical dimensions before projection.
-- Traced oversized projections of vehicle parts to hidden geometry that the earlier 2D maps could not distinguish. Replaced the 2D maps with a view-dependent 3D model that made reconstruction viable by precomputing visible component points for sampled camera angles and projecting only those points into the image.
-- Developed a visibility approximation for vehicle point clouds using depth ordering and incremental Delaunay triangulation to test whether projected points lay inside a convex hull.
+- Approximated visibility in vehicle point clouds by processing points in depth order and using incremental Delaunay triangulation to test whether projected points fell inside a convex hull.
 - Subsequently prototyped mesh-based self-occlusion tests to determine whether a nearer vehicle surface obscured a projected point.
+
+#### Repair estimation and insurance decisions
+
+- Designed a system to recommend repair or salvage and route uncertain claims to manual review. Evaluated the trade-off between automated decision accuracy and the proportion of claims requiring human review.
+- Developed customer-specific criteria for insurance triage that weighted incorrect repair and salvage recommendations by their different financial consequences. Evaluated models on both error cost and accuracy.
+- Prototyped gradient-boosted classifiers for insurance triage, evaluated predictions against held-out labels and adapted the prediction service to accept additional model inputs.
+- Developed statistical estimators for vehicle repair costs and repair duration using damage characteristics and workshop information. Handled categorical inputs and analysed prediction errors.
+- Used vehicle photographs and free-text claims information to assess damage and estimate repair costs.
+- Reworked appraisal rules to distinguish chargeable damage from non-chargeable issues and handle missing repair information. Extended verification from individual damage records to interacting pairs.
 
 #### Correspondence, numerical optimisation and evaluation
 
-- Developed semantic 2D–3D correspondence for reflective bodywork where conventional OpenCV feature matching struggled. Matched detected parts to model geometry by component identity and spatial location.
-- Used minimum-cost assignment to distinguish repeated vehicle components by matching detected and projected region centres. Evaluated candidate viewpoints using those correspondences.
-- Estimated vehicle pose and scale by nonlinear optimisation. In one formulation, minimised an L2 objective based on discrepancies between projected and detected bounding-box edges.
-- Evaluated reconstruction quality using projection errors, bounding-box intersection over union (IoU) and the number of matched parts. Overlap measured how well the regions coincided, while the match count showed how much evidence supported the fit.
-- Adapted the search for vehicle orientation and scale to mobile and fixed cameras. Added fallback scale estimates for sparse detections and parameter resets for physically invalid camera distances.
+- Matched detected vehicle parts to 3D geometry by component identity and location on reflective surfaces where conventional feature matching struggled.
+- Used minimum-cost assignment to match detected and projected region centres, distinguish repeated components and evaluate candidate viewpoints.
+- Estimated vehicle pose and scale through nonlinear optimisation. One formulation minimised the L2 distance between projected and detected bounding-box edges.
+- Evaluated reconstruction quality using projection errors, bounding-box intersection over union (IoU) and the number of matched parts.
+- Adapted the search for orientation and scale to mobile and fixed cameras. Added fallback scale estimates for sparse detections and reset parameters when camera distances were physically impossible.
 
 #### Motion estimation and missing observations
 
@@ -72,19 +78,14 @@ Developed vehicle reconstruction and insurance claims models in Python on AWS. B
 
 #### Damage taxonomy and attribution
 
-- Initiated the redesign of the vehicle damage taxonomy and resumed technical ownership several times as staffing changed. Ravin assigned an additional engineer to the redesign for roughly two years.
+- Initiated the redesign of the vehicle damage taxonomy and resumed technical ownership at several stages of the project.
 - Harmonised component labels across vision workflows by mapping part types to locations and using the vehicle side and viewing direction to distinguish instances of the same part.
 - Contributed to damage attribution by assigning detected damage to individual vehicle components. A colleague owned damage detection.
 
-#### Repair estimation and insurance decisions
+#### Service integration and collaboration
 
-- Developed statistical estimators for vehicle repair costs and repair duration using damage characteristics and workshop information. Handled categorical inputs and analysed prediction errors.
-- Used vehicle photographs and free-text claims information to assess damage and estimate repair costs.
-- Reworked repair appraisal rules to distinguish chargeable damage from non-chargeable issues and handle missing repair attributes.
-- Extended appraisal verification from individual damage records to interacting pairs, covering combinations of vehicle component, location, damage type and severity.
-- Prototyped gradient-boosted classifiers for insurance triage, evaluated predictions against held-out labels and adapted the prediction service to accept additional model inputs.
-- Designed a system to recommend repair or salvage and route uncertain claims to manual review. Evaluated the trade-off between automated decision accuracy and the proportion of claims requiring human review.
-- Developed customer-specific, cost-sensitive evaluation criteria for insurance triage. Weighted incorrect repair and salvage recommendations by their different financial consequences to compare the cost of decision errors alongside accuracy.
+- Separated image-based and 3D modelling during a service migration, added per-view timeouts and replaced individual upload threads with shared asynchronous image storage.
+- Assessed vehicle damage in collaboration with external partners.
 
 ### PomVom | Algorithms Team Lead | 2018 – 2019
 
@@ -101,7 +102,7 @@ Herzliya, Israel
 Haifa, Israel · Computer vision, machine learning and business intelligence for photo albums and automated product creation.
 
 - Sole inventor on 11 granted US patents assigned to Shutterfly, LLC. Four cover photo selection and seven cover support vector machine methods for pattern recognition. See the [grant register](#grant-register).
-- Shutterfly deployed several of my inventions commercially. Its automated photo product service still used some of them in December 2026.
+- Shutterfly deployed several of my inventions commercially.
 - Developed algorithms that processed millions of customer photographs across Shutterfly’s automated photo products.
 - Developed patented support vector machine (SVM) methods for assessing how adding or removing training examples affected precision, recall and model complexity. Measured each example’s effect on false positives, false negatives and the number of support vectors.
 - Developed photo similarity and multi-image search algorithms for automated photo products. My patented photo selection methods grouped similar shots, identified duplicates and let customers swap a representative image in a proposed layout for another from the same group.
