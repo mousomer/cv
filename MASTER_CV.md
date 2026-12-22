@@ -15,22 +15,31 @@ I’ve spent 18+ years developing algorithms for computer vision, machine learni
 
 Hands-on individual contributor responsible for ML evaluation, quality criteria and performance optimisation in a small engineering team.
 
-#### Image quality and model selection
+#### Image quality and experimental design
 
-- Evaluated foreground segmentation and alpha matting methods for high-resolution background removal in challenging scenes. Investigated defects that aggregate image scores missed and used those cases to refine acceptance criteria.
-- Designed repeatable comparisons of model versions using matched inputs under consistent conditions. Built automated tools to score complete images and selected regions, compare outputs and flag regressions.
-- Compared segmentation outputs in the original image geometry, excluding padding introduced during resizing. Used reference alpha mattes and synthetic defects to assess how well the evaluation tools detected local artefacts.
-- Established visual quality criteria for model changes and rejected faster alternatives when comparative tests showed a loss of image quality.
+- Built an evaluation toolkit for high-resolution background removal and alpha matting. Compared foreground segmentation methods on matched images, restoring the original image geometry and excluding padding introduced during resizing.
+- Designed reproducible test sets across scene types, group sizes and image resolutions. Limited repeated examples from the same source to broaden coverage of difficult cases.
+- Automated regression checks for whole images and selected regions, measuring boundary accuracy and transparency errors against reference mattes. Used synthetic defects to test whether a quality score ranked increasingly damaged versions of the same image in the expected order.
+- Built a prototype that combined image-quality metrics using ridge regression. Grouped related images by source in cross-validation and implemented a separate ranking check on held-out images.
+- Built a blinded A/B review tool that recorded separate judgements for whole images and local defects. Reviewers could flag a damaged edge even when they preferred the image overall.
 
-#### Performance engineering
+#### Model selection and research
 
-- Profiled inference and the surrounding stages of a production vision pipeline to identify bottlenecks and prioritise optimisation work.
-- Added request-level diagnostics for synchronous image inference APIs and measured time spent in individual processing stages. Compared GPU precision and compilation options using both per-image latency and output quality.
-- Optimised background-removal post-processing and reduced redundant image conversions and preprocessing work. Improved end-to-end processing speed and verified that image quality was preserved in comparative tests.
+- Set acceptance criteria for preserving fine structures that contributed little to whole-image scores. Rejected faster alternatives when local comparisons revealed visible losses.
+- Investigated a resizing change that improved average boundary accuracy but introduced false foreground in a difficult case. Recommended retaining the existing default.
+- Tested whether a vision-language model could select missing foreground objects from candidate masks. Repeating an input gave consistent selections, yet changing arbitrary mask identifiers altered some choices. Recommended against automatic selection.
+
+#### Performance and reliability
+
+- Profiled a production image inference pipeline by stage and added request-level diagnostics for synchronous image inference APIs. Compared GPU precision and compilation options using per-image latency and output quality.
+- Optimised post-processing and removed redundant image conversions and preprocessing steps. Comparative tests showed lower end-to-end processing time with image quality preserved.
+- Modelled processing time as a function of image resolution and processing path. Used the expected mix of workloads to estimate capacity and distinguish measured costs from proposed savings.
+- Traced a risk of silent image degradation to incomplete model initialisation under GPU memory pressure. Prevented caching of partially initialised models and added recovery tests for successive requests.
+- Reproduced image rotation errors and distinguished failures in decoding from stale orientation metadata on export. Tested a proposed fix across image formats and orientation changes.
 
 ### Ravin AI | Senior Research Engineer | Nov 2019 – Oct 2025
 
-Developed vehicle reconstruction and insurance claims models in Python on AWS. Worked with the team in Haifa, Israel, and remotely from Ireland from 2022.
+Developed vehicle reconstruction and insurance claims models in Python on AWS. Based in Haifa, Israel, then remote from Ireland from 2022.
 
 #### Production ownership
 
@@ -38,7 +47,7 @@ Developed vehicle reconstruction and insurance claims models in Python on AWS. W
 - Managed monitoring, incident response and ongoing maintenance for the vehicle reconstruction system.
 - Adapted the modelling service to run image-based and 3D modelling independently during migration. Added timeout handling for individual views.
 - Integrated shared asynchronous storage into image preparation and rendering, replacing separate upload threads for individual images.
-- Worked directly with external partners on vehicle damage assessment.
+- Assessed vehicle damage in collaboration with external partners.
 
 #### Multi-view geometry and visibility
 
@@ -70,7 +79,7 @@ Developed vehicle reconstruction and insurance claims models in Python on AWS. W
 #### Repair estimation and insurance decisions
 
 - Developed statistical estimators for vehicle repair costs and repair duration using damage characteristics and workshop information. Handled categorical inputs and analysed prediction errors.
-- Worked with vehicle images and free-text claims information in repair assessment and pricing.
+- Used vehicle photographs and free-text claims information to assess damage and estimate repair costs.
 - Reworked repair appraisal rules to distinguish chargeable damage from non-chargeable issues and handle missing repair attributes.
 - Extended appraisal verification from individual damage records to interacting pairs, covering combinations of vehicle component, location, damage type and severity.
 - Prototyped gradient-boosted classifiers for insurance triage, evaluated predictions against held-out labels and adapted the prediction service to accept additional model inputs.
@@ -91,11 +100,11 @@ Herzliya, Israel
 
 Haifa, Israel · Computer vision, machine learning and business intelligence for photo albums and automated product creation.
 
-- Sole inventor on 11 granted US patents assigned to Shutterfly, covering photo selection and support vector machine methods for pattern recognition.
+- Sole inventor on 11 granted US patents assigned to Shutterfly, LLC. Four cover photo selection and seven cover support vector machine methods for pattern recognition. See the [grant register](#grant-register).
 - Shutterfly deployed several of my inventions commercially. Its automated photo product service still used some of them in December 2026.
 - Developed algorithms that processed millions of customer photographs across Shutterfly’s automated photo products.
-- Developed support vector machine (SVM) prediction methods that evaluated how adding or removing training examples affected precision, recall and model complexity.
-- Developed photo similarity and multi-image search algorithms for automated photo products. Grouped similar photographs and selected representative images for automated layouts.
+- Developed patented support vector machine (SVM) methods for assessing how adding or removing training examples affected precision, recall and model complexity. Measured each example’s effect on false positives, false negatives and the number of support vectors.
+- Developed photo similarity and multi-image search algorithms for automated photo products. My patented photo selection methods grouped similar shots, identified duplicates and let customers swap a representative image in a proposed layout for another from the same group.
 - Designed a scoring method to rank photographs within a burst using focus, exposure, facial expressions and the presence of people important to the customer.
 - Reduced face-detection errors using machine learning and developed focus estimation methods for severely degraded photographs.
 - Identified image-quality problems, presented them to US management and persuaded leadership to recruit specialists in colour and image quality.
@@ -115,13 +124,13 @@ Netanya, Israel and Beijing, China
 Netanya, Israel
 
 - Performed statistical analysis of market data in R and MATLAB and implemented high-frequency trading algorithms in C++.
-- Worked on a pairs trading system and implemented the Black–Scholes model for options pricing. Optimised C++ trading software at the algorithm and compiler levels.
+- Implemented pairs trading algorithms and the Black–Scholes options pricing model in C++. Optimised trading software at the algorithm and compiler levels.
 
 ### Xyntific | Lead Developer | 2010 – 2012
 
 - Led development of a scalable video compression engine based on wavelet transforms and functional analysis.
 - Developed non-dyadic zerotree structures for coding wavelet coefficients.
-- Continued the wavelet research begun at Numeri by implementing non-dyadic wavelet transforms with lifting schemes in C. The [Xyntific implementation](https://github.com/mousomer/xyntific) supports arbitrary image dimensions without padding to powers of two.
+- Continued the wavelet research begun at Numeri by implementing non-dyadic wavelet transforms with lifting schemes in C. The [Xyntific implementation](https://github.com/mousomer/xyntific) supports arbitrary image dimensions without padding to powers of two. The command-line parser uses code from James E. Fowler’s QccPack.
 
 ### Numeri | Lead Algorithms Researcher | 2007 – 2009
 
@@ -156,17 +165,17 @@ Experience across commercial work, independent projects and research, including 
 
 ### Harness engineering for coding agents
 
+#### Research and evaluation
+
+- Coding agents consulted project guidance more often in one controlled trial, but a review of their work found no improvement in output quality. I tested different ways of delivering instructions and measured guidance use and task quality separately.
+- Tested whether a code search tool should withhold low-confidence BM25 matches. Removing the cutoff raised top-five hits from 35 to 42 among the 54 answerable queries in a 60-prompt development set. The trial measured retrieval on a small corpus and did not assess coding accuracy.
+- **Harness Observatory** — Built a local analysis pipeline connecting Codex and Claude Code session records to Git revisions, project instructions and CI results. Used DuckDB and Parquet to study when agents accessed guidance and when people intervened.
+
 #### Engineering tools
 
 - **[Canonical Harness](https://github.com/mousomer/canonical-harness)** — Built reusable workflows that select repository instructions, route tasks and verify changes against the latest task requirements in continuous integration. Designed reports that distinguish a failed check from one that never ran or covered only part of the task.
 - **Delegated task contracts** — Built a tool that records which files an agent may change and which checks it must run. A change of scope requires fresh acknowledgement and new test results before review.
 - **Code search** — Built a local source index to help coding agents locate relevant code. Compared exact lookup with BM25 ranking on fixed Git snapshots and measured where labelled results appeared in the displayed list.
-
-#### Research and evaluation
-
-- Investigated whether a search tool should withhold low-confidence keyword matches. In a 60-prompt development trial, removing the cutoff increased the number of answerable queries with a relevant result in the top five. The trial measured retrieval on a small corpus and did not assess coding accuracy.
-- **Harness Observatory** — Built a local analysis pipeline connecting Codex and Claude Code session records to Git revisions, project instructions and CI results. Used DuckDB and Parquet to study when agents accessed guidance and when people intervened.
-- Compared ways of delivering project instructions to coding agents in controlled trials. In one trial, agents consulted the guidance more often, but review of their work found no corresponding improvement in output quality.
 
 ### [Tet4D](https://github.com/mousomer/tet4d) | C++, Python, Godot and software testing
 
@@ -225,12 +234,6 @@ Experience across commercial work, independent projects and research, including 
 - MITx 6.86x, Machine Learning with Python: From Linear Models to Deep Learning, edX, 2025.
 
 ## Intellectual property
-
-Sole inventor on 11 granted US patents assigned to Shutterfly, LLC. Four cover photo selection and seven cover support vector machine methods for pattern recognition.
-
-Developed patented approaches to photo selection that group similar images, identify duplicates and let users substitute a different shot in a proposed layout.
-
-Developed patented SVM training methods that evaluate individual examples by their effect on false positives, false negatives and the number of support vectors.
 
 ### Grant register
 
