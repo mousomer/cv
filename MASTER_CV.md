@@ -7,32 +7,6 @@ West Cork, Ireland · EU citizen · Open to relocation<br>
 
 I’ve spent 18+ years developing algorithms for computer vision, machine learning and video compression. At Ravin AI, I owned the development and operation of a 3D reconstruction system that processed hundreds of vehicles a day from phone and CCTV imagery. I’m the sole inventor on 11 US patents granted to Shutterfly for photo selection and pattern recognition.
 
-## Harness engineering for coding agents · Independent work
-
-I build tools that help Codex and Claude Code find relevant code, follow project instructions and verify changes against the latest task requirements.
-
-- **Canonical Harness** — Built reusable workflows that select project instructions and run checks in continuous integration. Designed reports that distinguish a failed check from one that never ran or covered only part of the task.
-- **Delegated tasks** — Built a tool that records which files an agent may change and which checks it must run. When the scope changes, the tool requires a fresh acknowledgement and new test results before review.
-- **Code search** — Built a local index of source files and compared exact lookup with BM25 ranking on fixed Git snapshots. Measured where relevant results appeared in the list shown to the agent.
-- **Harness Observatory** — Built a local analysis pipeline that connects Codex and Claude Code session records to Git revisions, project instructions and CI results. Used DuckDB and Parquet to study when agents consulted relevant guidance and when people intervened. Compared ways of delivering instructions in separate controlled trials.
-
-## Technical skills
-
-| Area | Skills |
-|---|---|
-| Programming | Python, C, C++, MATLAB, R, Scala, SQL |
-| Scientific and ML software | NumPy, OpenCV, PyTorch, TensorFlow |
-| Computer vision | Camera calibration, homographies, pose estimation, feature correspondence, triangulation, bundle adjustment, 3D reconstruction |
-| Video and signal processing | Wavelets, 3D multiwavelets, lifting schemes, zerotree coding, motion estimation, block matching, video segmentation |
-| Mathematics | Linear algebra, projective geometry, numerical optimisation, statistical estimation, filtering, interpolation, functional analysis |
-| Statistical learning | Bayesian modelling, support vector machines, decision trees, clustering, affinity propagation, outlier analysis, TF-IDF |
-| Applied imaging | Face detection and recognition, image retrieval, focus estimation, segmentation, alpha matting, image-quality assessment |
-| Evaluation | Automated scoring, matched comparisons, failure analysis, regression testing, inference profiling, GPU pipeline optimisation |
-| Software and infrastructure | Linux, Ubuntu, Make, Git, Docker, AWS, automated testing, continuous integration |
-| Data processing | SQL, Scala, Apache Spark, PySpark SQL, R |
-| AI-assisted development | Codex, Claude, task routing, executable checks, deterministic replay, cross-language tests |
-| Additional experience | Multithreading, multiprocessing, Prolog, SPSS, game theory, social choice theory, mathematical finance |
-
 ## Professional experience
 
 **INGINIVIEW Limited** was my contracting company for Raizor and the final three years at Ravin AI.
@@ -41,108 +15,170 @@ I build tools that help Codex and Claude Code find relevant code, follow project
 
 Hands-on individual contributor responsible for ML evaluation, quality criteria and performance optimisation in a small engineering team.
 
-- Built automated tools to compare image quality across model versions and flag regressions.
-- Set acceptance criteria for model changes and ruled out faster alternatives that degraded image quality.
-- Improved end-to-end processing speed while preserving image quality in comparative tests.
-- Designed repeatable tests to compare image outputs under consistent conditions.
-- Investigated image defects that aggregate scores missed and used the findings to refine evaluation criteria.
-- Evaluated alternative approaches to foreground segmentation across challenging scenes.
-- Profiled a production vision pipeline to identify bottlenecks and prioritise performance improvements.
+#### Image quality and model selection
+
+- Evaluated foreground segmentation and alpha matting methods for high-resolution background removal in challenging scenes. Investigated defects that aggregate image scores missed and used those cases to refine acceptance criteria.
+- Designed repeatable comparisons of model versions using matched inputs under consistent conditions. Built automated tools to score complete images and selected regions, compare outputs and flag regressions.
+- Compared segmentation outputs in the original image geometry, excluding padding introduced during resizing. Used reference alpha mattes and synthetic defects to assess how well the evaluation tools detected local artefacts.
+- Established visual quality criteria for model changes and rejected faster alternatives when comparative tests showed a loss of image quality.
+
+#### Performance engineering
+
+- Profiled inference and the surrounding stages of a production vision pipeline to identify bottlenecks and prioritise optimisation work.
+- Added request-level diagnostics for synchronous image inference APIs and measured time spent in individual processing stages. Compared GPU precision and compilation options using both per-image latency and output quality.
+- Optimised background-removal post-processing and reduced redundant image conversions and preprocessing work. Improved end-to-end processing speed and verified that image quality was preserved in comparative tests.
 
 ### Ravin AI | Senior Research Engineer | Nov 2019 – Oct 2025
 
-Vehicle reconstruction and insurance claims modelling in Python on AWS. Worked directly with external partners on vehicle damage assessment. Worked remotely from Ireland from 2022.
+Developed vehicle reconstruction and insurance claims models in Python on AWS. Worked with the team in Haifa, Israel, and remotely from Ireland from 2022.
 
-**Production reconstruction and geometry**
+#### Production ownership
 
-- Owned the research, design, implementation and deployment of a 3D vehicle reconstruction system that processed hundreds of vehicles daily from phone and CCTV imagery. Managed monitoring, incident response and ongoing maintenance.
-- Traced oversized projections of vehicle parts to hidden geometry. Replaced 2D maps with a view-dependent visibility model that precomputed which 3D points on each part were visible from each camera angle, then projected the visible points into the image.
-- Prototyped mesh-based self-occlusion tests to identify points hidden behind other vehicle surfaces.
-- Used component identity and location to match detected parts to a 3D vehicle model where standard OpenCV matching struggled with reflective surfaces. Minimum-cost assignment distinguished repeated parts, and nonlinear optimisation estimated pose and scale.
-- Implemented and refined camera calibration, homographies, feature correspondence, triangulation and bundle adjustment. Used interpolation and extrapolation in vehicle image analysis.
-- Adapted Savitzky–Golay smoothing to estimate vehicle motion across gaps in video. Fitted local polynomials to irregularly spaced observations and refined the estimates using residual-based weights.
-- Evaluated geometric fit using projection error, bounding-box overlap and the number of matched parts. Added fallback handling for sparse detections and invalid camera distances.
+- Owned the research, mathematical design, algorithm development, implementation and production deployment of a 3D reconstruction system that processed hundreds of vehicles daily from mobile phones and CCTV cameras.
+- Managed monitoring, incident response and ongoing maintenance for the vehicle reconstruction system.
+- Adapted the modelling service to run image-based and 3D modelling independently during migration. Added timeout handling for individual views.
+- Integrated shared asynchronous storage into image preparation and rendering, replacing separate upload threads for individual images.
+- Worked directly with external partners on vehicle damage assessment.
 
-**Damage attribution and insurance modelling**
+#### Multi-view geometry and visibility
 
-- Initiated the redesign of the vehicle damage taxonomy and resumed technical ownership several times as staffing changed. Ravin assigned an additional engineer to the work for roughly two years.
-- Contributed to damage attribution by assigning detected damage to individual vehicle components.
-- Developed statistical estimators for repair costs and duration. Reworked repair appraisal rules and extended verification from individual damage records to pairs of interacting records.
-- Designed a system to route claims to repair, salvage or manual review. Evaluated decision accuracy, the cost of each type of error and the proportion of cases requiring human review.
-- Prototyped gradient-boosted models for insurance triage, accounting for the different costs of incorrect repair and salvage decisions.
+- Implemented and refined camera calibration, homographies, camera pose estimation, feature correspondence, triangulation and bundle adjustment across multi-view reconstruction work.
+- Built tools to prepare 3D point clouds for individual vehicle components and rescale vehicle models using physical dimensions before projection.
+- Traced oversized projections of vehicle parts to hidden geometry that the earlier 2D maps could not distinguish. Replaced the 2D maps with a view-dependent 3D model that made reconstruction viable by precomputing visible component points for sampled camera angles and projecting only those points into the image.
+- Developed a visibility approximation for vehicle point clouds using depth ordering and incremental Delaunay triangulation to test whether projected points lay inside a convex hull.
+- Subsequently prototyped mesh-based self-occlusion tests to determine whether a nearer vehicle surface obscured a projected point.
+
+#### Correspondence, numerical optimisation and evaluation
+
+- Developed semantic 2D–3D correspondence for reflective bodywork where conventional OpenCV feature matching struggled. Matched detected parts to model geometry by component identity and spatial location.
+- Used minimum-cost assignment to distinguish repeated vehicle components by matching detected and projected region centres. Evaluated candidate viewpoints using those correspondences.
+- Estimated vehicle pose and scale by nonlinear optimisation. In one formulation, minimised an L2 objective based on discrepancies between projected and detected bounding-box edges.
+- Evaluated reconstruction quality using projection errors, bounding-box intersection over union (IoU) and the number of matched parts. Overlap measured how well the regions coincided, while the match count showed how much evidence supported the fit.
+- Adapted the search for vehicle orientation and scale to mobile and fixed cameras. Added fallback scale estimates for sparse detections and parameter resets for physically invalid camera distances.
+
+#### Motion estimation and missing observations
+
+- Adapted Savitzky–Golay smoothing for iterative vehicle reconstruction across gaps in video. Fitted local polynomials by weighted least squares to irregularly spaced observations and used residuals to reweight subsequent fits.
+- Interpolated position, orientation and scale across missing frames, accounting for angular wraparound. Used both interpolation and extrapolation in vehicle image analysis.
+
+#### Damage taxonomy and attribution
+
+- Initiated the redesign of the vehicle damage taxonomy and resumed technical ownership several times as staffing changed. Ravin assigned an additional engineer to the redesign for roughly two years.
+- Harmonised component labels across vision workflows by mapping part types to locations and using the vehicle side and viewing direction to distinguish instances of the same part.
+- Contributed to damage attribution by assigning detected damage to individual vehicle components. A colleague owned damage detection.
+
+#### Repair estimation and insurance decisions
+
+- Developed statistical estimators for vehicle repair costs and repair duration using damage characteristics and workshop information. Handled categorical inputs and analysed prediction errors.
+- Worked with vehicle images and free-text claims information in repair assessment and pricing.
+- Reworked repair appraisal rules to distinguish chargeable damage from non-chargeable issues and handle missing repair attributes.
+- Extended appraisal verification from individual damage records to interacting pairs, covering combinations of vehicle component, location, damage type and severity.
+- Prototyped gradient-boosted classifiers for insurance triage, evaluated predictions against held-out labels and adapted the prediction service to accept additional model inputs.
+- Designed a system to recommend repair or salvage and route uncertain claims to manual review. Evaluated the trade-off between automated decision accuracy and the proportion of claims requiring human review.
+- Developed customer-specific, cost-sensitive evaluation criteria for insurance triage. Weighted incorrect repair and salvage recommendations by their different financial consequences to compare the cost of decision errors alongside accuracy.
 
 ### PomVom | Algorithms Team Lead | 2018 – 2019
 
+Herzliya, Israel
+
 - Led a two-person algorithms team matching event photographs to guests from small sets of reference images.
-- Replaced an in-house pairwise neural network with pretrained FaceNet and improved recognition by correcting how input images were handled.
-- Used 128-dimensional face embeddings, naive Bayes and affinity propagation clustering to associate photographs of the same guest.
+- Developed face detection, recognition and image-quality methods for automated photo distribution using Python, scikit-learn and Google Cloud services.
+- Replaced an in-house pairwise neural network with a pre-trained FaceNet model and improved recognition by correcting how input images were preprocessed.
+- Used 128-dimensional face embeddings, naïve Bayes and affinity propagation clustering to associate photographs of the same guest.
 - Used image-quality estimates and outlier analysis to investigate poor matches in an automated photo distribution system.
 
 ### Shutterfly Israel | Senior Research Engineer | 2013 – 2018
 
-Computer vision, machine learning and business intelligence for photo albums and automated product creation.
+Haifa, Israel · Computer vision, machine learning and business intelligence for photo albums and automated product creation.
 
-- Translated research algorithms into C++ implementations and maintained coding standards for the algorithms team.
+- Sole inventor on 11 granted US patents assigned to Shutterfly, covering photo selection and support vector machine methods for pattern recognition.
+- Shutterfly deployed several of my inventions commercially. Its automated photo product service still used some of them in December 2026.
+- Developed algorithms that processed millions of customer photographs across Shutterfly’s automated photo products.
+- Developed support vector machine (SVM) prediction methods that evaluated how adding or removing training examples affected precision, recall and model complexity.
+- Developed photo similarity and multi-image search algorithms for automated photo products. Grouped similar photographs and selected representative images for automated layouts.
+- Designed a scoring method to rank photographs within a burst using focus, exposure, facial expressions and the presence of people important to the customer.
 - Reduced face-detection errors using machine learning and developed focus estimation methods for severely degraded photographs.
+- Identified image-quality problems, presented them to US management and persuaded leadership to recruit specialists in colour and image quality.
+- Translated research algorithms into production C++ implementations and maintained coding standards for the algorithms team. Worked in C++, Python and MATLAB across classical machine learning, neural networks and image processing.
 - Implemented face-detection and object-classification workers on AWS.
-- Developed photo similarity and multi-image search algorithms for automated photo products.
-- Developed support vector machine prediction methods that evaluated how adding or removing training examples affected precision, recall and model complexity.
-- Developed methods to group similar photos and select representative images for photo product layouts.
-- Built business intelligence models using TF-IDF and Bayesian methods with SQL, Scala and Apache Spark.
-- Worked in C++, Python and MATLAB across classical machine learning, neural networks and image processing.
-- Developed algorithms used across Shutterfly’s automated photo products to process millions of customer images.
-- Shutterfly deployed several of my inventions commercially. As of December 2026, its automated photo product service still used some of them.
-- Presented image-quality problems to US management and persuaded leadership to hire specialists in colour and image quality.
 - Participated in architecture decisions, code reviews and production releases as the algorithms team grew from three to around ten engineers.
-- Used TF-IDF and Bayesian modelling with SQL, Scala and Apache Spark to investigate how to convert more users into paying customers.
+- Built business intelligence models using TF-IDF and Bayesian modelling with SQL, Scala and Apache Spark to investigate how to convert more users into paying customers.
 
 ### Rosetta-IP | Algorithm Developer | 2013
 
-- Developed algorithms for a video compression engine designed to operate at very low bit rates.
+Netanya, Israel and Beijing, China
+
+- Developed video compression algorithms for rural digital radio infrastructure in China, where transmission required very low bit rates.
 
 ### Bullseye Central | Algorithmic Trader | 2012 – 2013
 
-- Analysed market data in R and MATLAB and implemented high-frequency trading algorithms in C++.
+Netanya, Israel
+
+- Performed statistical analysis of market data in R and MATLAB and implemented high-frequency trading algorithms in C++.
+- Worked on a pairs trading system and implemented the Black–Scholes model for options pricing. Optimised C++ trading software at the algorithm and compiler levels.
 
 ### Xyntific | Lead Developer | 2010 – 2012
 
 - Led development of a scalable video compression engine based on wavelet transforms and functional analysis.
 - Developed non-dyadic zerotree structures for coding wavelet coefficients.
-- Continued the wavelet research begun at Numeri by implementing lifting schemes in C for images of arbitrary dimensions, avoiding padding to powers of two.
+- Continued the wavelet research begun at Numeri by implementing non-dyadic wavelet transforms with lifting schemes in C. The [Xyntific implementation](https://github.com/mousomer/xyntific) supports arbitrary image dimensions without padding to powers of two.
 
 ### Numeri | Lead Algorithms Researcher | 2007 – 2009
+
+Haifa, Israel
 
 - Prototyped video compression algorithms in MATLAB and implemented real-time wavelet and 3D multiwavelet transforms in C.
 - Developed motion estimation and video segmentation methods for codec preprocessing using block matching and Markov random fields.
 - Investigated coding theory and optimised transform implementations under real-time computational constraints.
 - Developed wavelet-based video compression algorithms that helped Numeri secure a research grant.
 
-## Concurrent research, consulting and teaching
+## Technical expertise
 
-### Independent statistical modelling and research consulting | From 2006
+Experience across commercial work, independent projects and research, including technologies used in earlier roles.
 
-- Developed statistical models, decision trees and game-theoretic models for doctoral researchers studying ecology and peer behaviour.
-- Used reinforcement-learning simulations to explore how gifted pupils might adapt their behaviour in response to social feedback.
-- Provided scientific modelling services to Dr Guy Sion through INGINIVIEW Limited.
+| Domain | Methods and tools |
+|---|---|
+| Programming and scientific computing | Python, C, C++, MATLAB, R, SQL, Scala, Bash, Prolog, SPSS |
+| Scientific and machine learning libraries | NumPy, SciPy, scikit-learn, OpenCV, PyTorch, TensorFlow |
+| Applied mathematics | Linear algebra, projective and computational geometry, functional analysis, numerical optimisation, probability, statistical estimation |
+| Numerical methods | Polynomial approximation, weighted least squares, interpolation and extrapolation, Savitzky–Golay filtering, missing-data methods |
+| Geometric reconstruction | Camera calibration, homographies, pose estimation, feature correspondence, semantic component matching, triangulation, bundle adjustment, 3D reconstruction, visibility and occlusion modelling |
+| Imaging | Face detection and recognition, image retrieval, focus estimation, image-quality assessment, foreground segmentation, background removal, alpha matting |
+| Machine learning and statistics | Statistical classification, neural networks, support vector machines, decision trees, gradient boosting, Bayesian modelling, clustering, affinity propagation, outlier analysis, feature engineering, TF-IDF, taxonomy design |
+| Signal processing and compression | Wavelets, 3D multiwavelets, lifting schemes, non-dyadic transforms, zerotree coding, motion estimation, block matching, video segmentation |
+| Evaluation and decisions | Experimental design, automated scoring, matched comparisons, failure analysis, regression testing, cost-sensitive evaluation, acceptance criteria, human-review workload |
+| Performance and parallel processing | Inference profiling, GPU pipeline optimisation, multithreading, multiprocessing |
+| Software and data engineering | Linux (Ubuntu), Make, Git, Docker, AWS, Google Cloud, Apache Spark, PySpark SQL, automated testing, continuous integration |
+| AI-assisted engineering | Codex, Claude Code, repository governance, task routing, context selection, code retrieval, session analysis, executable checks, deterministic replay, cross-language tests |
+| Interdisciplinary work | Game theory, social choice theory, mathematical finance, scientific modelling, technical education, technical writing in TeX and LaTeX |
 
-### Science education and outreach | 2001–2005 and 2009–2012
+## Independent engineering and research projects
 
-- Designed and delivered science workshops, demonstrations and teaching aids for audiences with varied technical backgrounds.
-- Worked as a teaching assistant, science guide and educational workshop developer. Institutions included Tel-Hai Academic College, Braude Academic College, the Hebrew University Youth Center and Bloomfield Science Museum.
+### Harness engineering for coding agents
 
-### Selected research presentations and manuscripts
+#### Engineering tools
 
-- Moussaffi, O. and Sion, G. (2011). “The curious incidence of the gecko at winter-time: A rational explanation for a seemingly irrational behavior of the sub-adults of Ptyodactylus guttatus.” Oral presentation by O. Moussaffi, 48th Meeting of the Zoological Society of Israel, Tel Aviv, 25 December 2011. Hebrew abstract, p. 45.
-- *Running Second* — manuscript in preparation for publication. Used reinforcement learning to model how gifted pupils adapt to social feedback.
+- **[Canonical Harness](https://github.com/mousomer/canonical-harness)** — Built reusable workflows that select repository instructions, route tasks and verify changes against the latest task requirements in continuous integration. Designed reports that distinguish a failed check from one that never ran or covered only part of the task.
+- **Delegated task contracts** — Built a tool that records which files an agent may change and which checks it must run. A change of scope requires fresh acknowledgement and new test results before review.
+- **Code search** — Built a local source index to help coding agents locate relevant code. Compared exact lookup with BM25 ranking on fixed Git snapshots and measured where labelled results appeared in the displayed list.
 
-## Independent engineering projects
+#### Research and evaluation
 
-### Tet4D | C++, Python, Godot and software testing
+- Investigated whether a search tool should withhold low-confidence keyword matches. In a 60-prompt development trial, removing the cutoff increased the number of answerable queries with a relevant result in the top five. The trial measured retrieval on a small corpus and did not assess coding accuracy.
+- **Harness Observatory** — Built a local analysis pipeline connecting Codex and Claude Code session records to Git revisions, project instructions and CI results. Used DuckDB and Parquet to study when agents accessed guidance and when people intervened.
+- Compared ways of delivering project instructions to coding agents in controlled trials. In one trial, agents consulted the guidance more often, but review of their work found no corresponding improvement in output quality.
 
-- Built a playable 2D, 3D and 4D game with a native C++ core, a Python reference implementation and a Godot interface.
+### [Tet4D](https://github.com/mousomer/tet4d) | C++, Python, Godot and software testing
+
+- Designed the architecture and led AI-assisted development of a playable 2D, 3D and 4D game with a native C++ core, a Python reference implementation and a Godot interface.
 - Used deterministic replay and cross-language tests to detect differences between C++ and Python implementations of the same game rules.
-- Used Codex and Claude to assist implementation and refactoring, checking generated changes against automated regression tests.
-- Investigated how boundary identifications affect movement and rotation on discrete surfaces, including the sphere and real projective plane.
+- Used Codex and Claude for implementation and refactoring, reviewed generated changes and checked them with automated regression tests.
+- Used Tet4D to investigate how identifying boundaries changes movement and rotation on discrete models of surfaces including the sphere and real projective plane.
+
+### Bird collisions and infrastructure-related injuries | Independent analysis
+
+- Analysed 15 years of bird rehabilitation records to study changes in the proportion of admissions attributed to infrastructure, including cases involving injury or death.
+- Used quasi-binomial logistic regression to account for variation in annual proportions and changes in recording practices. Tested sensitivity to alternative cause definitions and adjusted for multiple comparisons across groups of outcomes.
 
 ### Wavelet coding research | Independent extension of earlier work
 
@@ -157,11 +193,35 @@ Computer vision, machine learning and business intelligence for photo albums and
 
 - Developed an interactive introduction to neural networks in PyTorch using worked examples, progressive exercises and immediate feedback.
 
+## Scientific consulting, academic collaboration and presentations
+
+### Statistical modelling and scientific consulting | From 2006
+
+- Developed statistical models, decision trees and game-theoretic models for doctoral researchers studying ecology and peer behaviour.
+- Provided scientific modelling services to Dr Guy Sion through INGINIVIEW Limited.
+
+### University and college teaching
+
+- Tutored students in statistics using SPSS and in digital signal processing using MATLAB to teach Fourier, Laplace and Z-transforms.
+- Tutored students in modern mathematics and physics, including mechanics, electromagnetism and fluid mechanics.
+- Worked as a teaching assistant at Tel-Hai Academic College, Braude Academic College and the Hebrew University of Jerusalem.
+
+### Science education and outreach | 2001–2005 and 2009–2012
+
+- Designed and delivered science workshops, demonstrations and teaching aids for audiences with varied technical backgrounds.
+- Worked as a science guide and developed educational workshops. Outreach settings included the Hebrew University Youth Center, Tel-Hai Academic College and Bloomfield Science Museum.
+
+### Selected research presentations and manuscripts
+
+- Moussaffi, O. and Sion, G. (2011). “The curious incidence of the gecko at winter-time: A rational explanation for a seemingly irrational behavior of the sub-adults of Ptyodactylus guttatus.” Oral presentation by O. Moussaffi, 48th Meeting of the Zoological Society of Israel, Tel Aviv, 25 December 2011. Hebrew abstract, p. 45.
+- *Running Second* — manuscript in preparation for publication. Developed decision models and reinforcement-learning simulations to explore how gifted pupils might mask their abilities in response to feedback from peers.
+
 ## Education and professional development
 
 - BSc in Mathematics, Physics and Philosophy, Hebrew University of Jerusalem, 2000.
-- Graduate coursework in Mathematics, Hebrew University of Jerusalem.
-- Coursework in Computer Science, Open University of Israel.
+- MSc studies in Mathematics, Hebrew University of Jerusalem. Completed the coursework. The thesis, *Zero Trees for non-dyadic M-band wavelets*, remained unfinished and the degree was not awarded.
+- Computer Science certificate studies, Open University of Israel (incomplete).
+- Passed the FINRA Series 7 examination in 2012.
 - MITx 6.86x, Machine Learning with Python: From Linear Models to Deep Learning, edX, 2025.
 
 ## Intellectual property
