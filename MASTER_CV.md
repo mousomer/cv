@@ -5,7 +5,7 @@
 West Cork, Ireland · EU citizen · Open to relocation<br>
 [Email](mailto:mousomer@gmail.com) · [LinkedIn](https://www.linkedin.com/in/mousomer/) · [GitHub](https://github.com/mousomer)
 
-I’ve spent 18+ years developing algorithms for imaging and video. At Ravin AI, I built a system that reconstructed hundreds of vehicles a day from phone and CCTV images. I’m the sole inventor on 11 US patents granted to Shutterfly for photo selection and pattern recognition.
+I’ve spent 18+ years developing algorithms for imaging and video. At Ravin AI, I developed algorithms to reconstruct vehicles in 3D from phone and CCTV images, even when only some components were visible. I’m the sole inventor on 11 US patents granted to Shutterfly for photo selection and pattern recognition.
 
 ## Harness engineering for coding agents · Independent work
 
@@ -51,19 +51,17 @@ Hands-on individual contributor responsible for ML evaluation, quality criteria 
 
 ### Ravin AI | Senior Research Engineer | Nov 2019 – Oct 2025
 
-Vehicle reconstruction and insurance claims modelling. Worked remotely from Ireland from 2022.
+Vehicle reconstruction and insurance claims modelling in Python on AWS. Worked remotely from Ireland from 2022.
 
-- Owned the research, design, implementation and production deployment of a 3D reconstruction system that processed hundreds of vehicles daily from phone and CCTV imagery.
-- Developed original feature-matching algorithms for reflective vehicle surfaces where standard OpenCV methods proved unreliable.
-- Implemented and improved camera calibration, homographies, pose estimation, feature correspondence, triangulation and bundle adjustment.
-- Traced reconstruction failures to a limitation in the 2D representation and introduced a 3D mapping approach that made reconstruction viable in production.
-- Used matching across images, filtering and numerical optimisation to recover vehicle geometry from uncontrolled viewpoints.
-- Developed statistical estimators for vehicle repair costs and repair duration.
-- Designed a system to route claims to repair, salvage or manual review. Measured decision accuracy alongside the proportion of cases requiring human review.
-- Developed computer vision and statistical models in Python on AWS, working with classical methods, PyTorch and TensorFlow.
-- Used interpolation and extrapolation in vehicle image analysis and worked on automated damage detection.
-- Owned deployment, monitoring, incident response and ongoing maintenance for the 3D reconstruction system within the vehicle damage assessment workflow.
-- Initiated work on damage classification, deep learning for damage assessment and a redesign of damage categories. These initiatives received dedicated full-time engineering support for about two years.
+- Led the technical development of a 3D vehicle reconstruction system from research through production deployment, monitoring and incident response.
+- Traced oversized projections of vehicle parts to hidden geometry. Developed a way to precompute which 3D points on each part were visible from different camera angles and reproject them into the image.
+- Prototyped mesh-based self-occlusion tests to identify points hidden behind other vehicle surfaces.
+- Used component identity and location to match parts on reflective bodywork to a 3D vehicle model. Used minimum-cost assignment to distinguish repeated parts and nonlinear optimisation to estimate pose and scale.
+- Adapted Savitzky–Golay smoothing to recover vehicle motion across missing frames. Fitted local polynomials at irregularly spaced observations and refined the estimates using residual-based weights.
+- Evaluated geometric fit using projection error, bounding-box overlap and the number of matched parts. Added fallback handling for sparse detections and invalid camera distances.
+- Initiated the redesign of the vehicle damage taxonomy and returned several times to lead its technical development. Contributed to assigning detected damage to individual vehicle components.
+- Reworked repair appraisal rules and expanded verification from single damage records to pairs of interacting records.
+- Prototyped gradient-boosted models for insurance triage and developed evaluation criteria that accounted for the different costs of incorrect repair and salvage decisions.
 - Worked directly with external partners on vehicle damage assessment.
 
 ### PomVom | Algorithms Team Lead | 2018 – 2019
