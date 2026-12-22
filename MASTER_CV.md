@@ -5,7 +5,7 @@
 West Cork, Ireland · EU citizen · Open to relocation<br>
 [Email](mailto:mousomer@gmail.com) · [LinkedIn](https://www.linkedin.com/in/mousomer/) · [GitHub](https://github.com/mousomer)
 
-I’ve spent 18+ years developing algorithms for imaging and video. At Ravin AI, I developed algorithms to reconstruct vehicles in 3D from phone and CCTV images, even when only some components were visible. I’m the sole inventor on 11 US patents granted to Shutterfly for photo selection and pattern recognition.
+I’ve spent 18+ years developing algorithms for computer vision, machine learning and video compression. At Ravin AI, I owned the development and operation of a 3D reconstruction system that processed hundreds of vehicles a day from phone and CCTV imagery. I’m the sole inventor on 11 US patents granted to Shutterfly for photo selection and pattern recognition.
 
 ## Harness engineering for coding agents · Independent work
 
@@ -51,18 +51,25 @@ Hands-on individual contributor responsible for ML evaluation, quality criteria 
 
 ### Ravin AI | Senior Research Engineer | Nov 2019 – Oct 2025
 
-Vehicle reconstruction and insurance claims modelling in Python on AWS. Worked remotely from Ireland from 2022.
+Vehicle reconstruction and insurance claims modelling in Python on AWS. Worked directly with external partners on vehicle damage assessment. Worked remotely from Ireland from 2022.
 
-- Led the technical development of a 3D vehicle reconstruction system from research through production deployment, monitoring and incident response.
-- Traced oversized projections of vehicle parts to hidden geometry. Developed a way to precompute which 3D points on each part were visible from different camera angles and reproject them into the image.
+**Production reconstruction and geometry**
+
+- Owned the research, design, implementation and deployment of a 3D vehicle reconstruction system that processed hundreds of vehicles daily from phone and CCTV imagery. Managed monitoring, incident response and ongoing maintenance.
+- Traced oversized projections of vehicle parts to hidden geometry. Replaced 2D maps with a view-dependent visibility model that precomputed which 3D points on each part were visible from each camera angle, then projected the visible points into the image.
 - Prototyped mesh-based self-occlusion tests to identify points hidden behind other vehicle surfaces.
-- Used component identity and location to match parts on reflective bodywork to a 3D vehicle model. Used minimum-cost assignment to distinguish repeated parts and nonlinear optimisation to estimate pose and scale.
-- Adapted Savitzky–Golay smoothing to recover vehicle motion across missing frames. Fitted local polynomials at irregularly spaced observations and refined the estimates using residual-based weights.
+- Used component identity and location to match detected parts to a 3D vehicle model where standard OpenCV matching struggled with reflective surfaces. Minimum-cost assignment distinguished repeated parts, and nonlinear optimisation estimated pose and scale.
+- Implemented and refined camera calibration, homographies, feature correspondence, triangulation and bundle adjustment. Used interpolation and extrapolation in vehicle image analysis.
+- Adapted Savitzky–Golay smoothing to estimate vehicle motion across gaps in video. Fitted local polynomials to irregularly spaced observations and refined the estimates using residual-based weights.
 - Evaluated geometric fit using projection error, bounding-box overlap and the number of matched parts. Added fallback handling for sparse detections and invalid camera distances.
-- Initiated the redesign of the vehicle damage taxonomy and returned several times to lead its technical development. Contributed to assigning detected damage to individual vehicle components.
-- Reworked repair appraisal rules and expanded verification from single damage records to pairs of interacting records.
-- Prototyped gradient-boosted models for insurance triage and developed evaluation criteria that accounted for the different costs of incorrect repair and salvage decisions.
-- Worked directly with external partners on vehicle damage assessment.
+
+**Damage attribution and insurance modelling**
+
+- Initiated the redesign of the vehicle damage taxonomy and resumed technical ownership several times as staffing changed. Ravin assigned an additional engineer to the work for roughly two years.
+- Contributed to damage attribution by assigning detected damage to individual vehicle components.
+- Developed statistical estimators for repair costs and duration. Reworked repair appraisal rules and extended verification from individual damage records to pairs of interacting records.
+- Designed a system to route claims to repair, salvage or manual review. Evaluated decision accuracy, the cost of each type of error and the proportion of cases requiring human review.
+- Prototyped gradient-boosted models for insurance triage, accounting for the different costs of incorrect repair and salvage decisions.
 
 ### PomVom | Algorithms Team Lead | 2018 – 2019
 
@@ -84,6 +91,7 @@ Computer vision, machine learning and business intelligence for photo albums and
 - Built business intelligence models using TF-IDF and Bayesian methods with SQL, Scala and Apache Spark.
 - Worked in C++, Python and MATLAB across classical machine learning, neural networks and image processing.
 - Developed algorithms used across Shutterfly’s automated photo products to process millions of customer images.
+- Shutterfly deployed several of my inventions commercially. As of December 2026, its automated photo product service still used some of them.
 - Presented image-quality problems to US management and persuaded leadership to hire specialists in colour and image quality.
 - Participated in architecture decisions, code reviews and production releases as the algorithms team grew from three to around ten engineers.
 - Used TF-IDF and Bayesian modelling with SQL, Scala and Apache Spark to investigate how to convert more users into paying customers.
@@ -100,13 +108,14 @@ Computer vision, machine learning and business intelligence for photo albums and
 
 - Led development of a scalable video compression engine based on wavelet transforms and functional analysis.
 - Developed non-dyadic zerotree structures for coding wavelet coefficients.
-- Developed large-scale lifting implementations of wavelet transforms for video compression.
+- Continued the wavelet research begun at Numeri by implementing lifting schemes in C for images of arbitrary dimensions, avoiding padding to powers of two.
 
 ### Numeri | Lead Algorithms Researcher | 2007 – 2009
 
 - Prototyped video compression algorithms in MATLAB and implemented real-time wavelet and 3D multiwavelet transforms in C.
 - Developed motion estimation and video segmentation methods for codec preprocessing using block matching and Markov random fields.
 - Investigated coding theory and optimised transform implementations under real-time computational constraints.
+- Developed wavelet-based video compression algorithms that helped Numeri secure a research grant.
 
 ## Concurrent research, consulting and teaching
 
@@ -114,7 +123,7 @@ Computer vision, machine learning and business intelligence for photo albums and
 
 - Developed statistical models, decision trees and game-theoretic models for doctoral researchers studying ecology and peer behaviour.
 - Used reinforcement-learning simulations to explore how gifted pupils might adapt their behaviour in response to social feedback.
-- Provided scientific modelling services to Dr Guy Sion through INGINIVIEW Limited, contributing to research with several resulting articles progressing towards publication.
+- Provided scientific modelling services to Dr Guy Sion through INGINIVIEW Limited.
 
 ### Science education and outreach | 2001–2005 and 2009–2012
 
@@ -124,7 +133,7 @@ Computer vision, machine learning and business intelligence for photo albums and
 ### Selected research presentations and manuscripts
 
 - Moussaffi, O. and Sion, G. (2011). “The curious incidence of the gecko at winter-time: A rational explanation for a seemingly irrational behavior of the sub-adults of Ptyodactylus guttatus.” Oral presentation by O. Moussaffi, 48th Meeting of the Zoological Society of Israel, Tel Aviv, 25 December 2011. Hebrew abstract, p. 45.
-- “Running Second: A Reinforcement Learning Framework for Gifted Peer Social Adaptation.” Independent research manuscript and simulation study.
+- *Running Second* — manuscript in preparation for publication. Used reinforcement learning to model how gifted pupils adapt to social feedback.
 
 ## Independent engineering projects
 
