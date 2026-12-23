@@ -68,6 +68,7 @@ Developed vehicle reconstruction and insurance claims models in Python on AWS. B
 - Matched detected vehicle parts to 3D geometry by component identity and location on reflective surfaces where conventional feature matching struggled.
 - Used minimum-cost assignment to match detected and projected region centres, distinguish repeated components and evaluate candidate viewpoints.
 - Estimated vehicle pose and scale through nonlinear optimisation. One formulation minimised the L2 distance between projected and detected bounding-box edges.
+- Found that stochastic gradient descent (SGD) performed poorly when optimising across multiple images but worked well for outlier rejection. The rejected examples proved to be mislabelled, a pattern I had first observed at Shutterfly.
 - Evaluated reconstruction quality using projection errors, bounding-box intersection over union (IoU) and the number of matched parts.
 - Adapted the search for orientation and scale to mobile and fixed cameras. Added fallback scale estimates for sparse detections and reset parameters when camera distances were physically impossible.
 
@@ -107,7 +108,8 @@ Haifa, Israel · Computer vision, machine learning and business intelligence for
 - Developed patented support vector machine (SVM) methods for assessing how adding or removing training examples affected precision, recall and model complexity. Measured each example’s effect on false positives, false negatives and the number of support vectors.
 - Developed photo similarity and multi-image search algorithms for automated photo products. My patented photo selection methods grouped similar shots, identified duplicates and let customers swap a representative image in a proposed layout for another from the same group.
 - Designed a scoring method to rank photographs within a burst using focus, exposure, facial expressions and the presence of people important to the customer.
-- Reduced face-detection errors using machine learning and developed focus estimation methods for severely degraded photographs.
+- Used support vector machines to improve face detection precision. Discovered that examples flagged as outliers were mislabelled.
+- Developed focus estimation methods for severely degraded photographs.
 - Identified image-quality problems, presented them to US management and persuaded leadership to recruit specialists in colour and image quality.
 - Translated research algorithms into production C++ implementations and maintained coding standards for the algorithms team. Worked in C++, Python and MATLAB across classical machine learning, neural networks and image processing.
 - Implemented face-detection and object-classification workers on AWS.
