@@ -132,7 +132,8 @@ Netanya, Israel
 ### Xyntific | Lead Developer | 2010 – 2012
 
 - Led development of a scalable video compression engine based on wavelet transforms and functional analysis.
-- Developed non-dyadic zerotree structures for coding wavelet coefficients.
+- Investigated wavelet filter optimisation and designed non-dyadic zerotree compression schemes for coding wavelet coefficients.
+- Developed a mathematical framework for general non-dyadic zerotree structures, describing how to organise coefficients across scales. Documented the work in the [*Video Compression Technical Report*](https://github.com/mousomer/xyntific/blob/master/docs/research/reportOmer.pdf) (research draft, 20 November 2010). See the [status and errata](https://github.com/mousomer/xyntific/blob/master/docs/research/reportOmer.md).
 - Continued the wavelet research begun at Numeri by implementing non-dyadic wavelet transforms with lifting schemes in C. The [Xyntific implementation](https://github.com/mousomer/xyntific) supports arbitrary image dimensions without padding to powers of two. The command-line parser uses code from James E. Fowler’s QccPack.
 
 ### Numeri | Lead Algorithms Researcher | 2007 – 2009
@@ -185,7 +186,8 @@ Experience across commercial work, independent projects and research, including 
 - Designed the architecture and led AI-assisted development of a playable 2D, 3D and 4D game with a native C++ core, a Python reference implementation and a Godot interface.
 - Used deterministic replay and cross-language tests to detect differences between C++ and Python implementations of the same game rules.
 - Used Codex and Claude for implementation and refactoring, reviewed generated changes and checked them with automated regression tests.
-- Used Tet4D to investigate how identifying boundaries changes movement and rotation on discrete models of surfaces including the sphere and real projective plane.
+- Used Tet4D to investigate how gluing edges changes movement and rotation on discrete models of the sphere and real projective plane. The [surface visualisations](https://github.com/mousomer/tet4d/tree/learning/learning/surface-sequences) show how a square becomes a closed surface.
+- The [learning modules](https://github.com/mousomer/tet4d/blob/learning/learning/INDEX.md) cover [edge gluing and surface identification](https://github.com/mousomer/tet4d/blob/learning/learning/tutorials/gluing-and-topologies/chapter_01_gluing_and_topologies.md), [curvature and Mercator maps](https://github.com/mousomer/tet4d/blob/learning/learning/tutorials/curvature-seams-and-mercator/chapter_02_curvature_seams_and_mercator.md) and [how crossing a seam can reverse orientation](https://github.com/mousomer/tet4d/blob/learning/learning/tutorials/seam-comparisons/chapter_03_seam_comparisons.md).
 
 ### Bird collisions and infrastructure-related injuries | Independent analysis
 
@@ -226,7 +228,7 @@ Experience across commercial work, independent projects and research, including 
 ### Selected research presentations and manuscripts
 
 - Moussaffi, O. and Sion, G. (2011). “The curious incidence of the gecko at winter-time: A rational explanation for a seemingly irrational behavior of the sub-adults of Ptyodactylus guttatus.” Oral presentation by O. Moussaffi, 48th Meeting of the Zoological Society of Israel, Tel Aviv, 25 December 2011. Hebrew abstract, p. 45.
-- *Running Second* — manuscript in preparation for publication. Developed decision models and reinforcement-learning simulations to explore how gifted pupils might mask their abilities in response to feedback from peers.
+- *Running Second* — manuscript in preparation for publication. Developed [decision models and reinforcement-learning simulations](https://github.com/mousomer/gifted-masking/tree/master/src/gifted_masking) to explore how gifted pupils might mask their abilities in response to feedback from peers. See the [gifted-masking repository](https://github.com/mousomer/gifted-masking/tree/master).
 
 ## Education and professional development
 
