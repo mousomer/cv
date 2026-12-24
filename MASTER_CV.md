@@ -110,9 +110,11 @@ Haifa, Israel · Computer vision, machine learning and business intelligence for
 - Designed a scoring method to rank photographs within a burst using focus, exposure, facial expressions and the presence of people important to the customer.
 - Used support vector machines to improve face detection precision. Discovered that examples flagged as outliers were mislabelled.
 - Developed focus estimation methods for severely degraded photographs.
-- Identified image-quality problems, presented them to US management and persuaded leadership to recruit specialists in colour and image quality.
+- Identified and fixed image quality problems in Shutterfly’s automated photo product workflow. Presented the findings to US management and persuaded leadership to recruit specialists in colour and image quality.
 - Translated research algorithms into production C++ implementations and maintained coding standards for the algorithms team. Worked in C++, Python and MATLAB across classical machine learning, neural networks and image processing.
 - Implemented face-detection and object-classification workers on AWS.
+- Built an AWS Lambda worker to detect pets in photographs. Developed a separate analyser that used the distribution of pet detections across each customer’s photos to infer whether they owned a pet.
+- Investigated outliers in a follow-up analysis and found that internal test bots generated substantial processing load.
 - Participated in architecture decisions, code reviews and production releases as the algorithms team grew from three to around ten engineers.
 - Built business intelligence models using TF-IDF and Bayesian modelling with SQL, Scala and Apache Spark to investigate how to convert more users into paying customers.
 
@@ -141,7 +143,7 @@ Netanya, Israel
 Haifa, Israel
 
 - Prototyped video compression algorithms in MATLAB and implemented real-time wavelet and 3D multiwavelet transforms in C.
-- Developed motion estimation and video segmentation methods for codec preprocessing using block matching and Markov random fields.
+- Developed motion estimation and video segmentation methods for codec preprocessing using optical flow, block matching and Markov random fields.
 - Investigated coding theory and optimised transform implementations under real-time computational constraints.
 - Developed wavelet-based video compression algorithms that helped Numeri secure a research grant.
 
@@ -158,10 +160,10 @@ Experience across commercial work, independent projects and research, including 
 | Geometric reconstruction | Camera calibration, homographies, pose estimation, feature correspondence, semantic component matching, triangulation, bundle adjustment, 3D reconstruction, visibility and occlusion modelling |
 | Imaging | Face detection and recognition, image retrieval, focus estimation, image-quality assessment, foreground segmentation, background removal, alpha matting |
 | Machine learning and statistics | Statistical classification, neural networks, support vector machines, decision trees, gradient boosting, Bayesian modelling, clustering, affinity propagation, outlier analysis, feature engineering, TF-IDF, taxonomy design |
-| Signal processing and compression | Wavelets, 3D multiwavelets, lifting schemes, non-dyadic transforms, zerotree coding, motion estimation, block matching, video segmentation |
+| Signal processing and compression | Wavelets, 3D multiwavelets, lifting schemes, non-dyadic transforms, zerotree coding, motion estimation, optical flow, block matching, video segmentation |
 | Evaluation and decisions | Experimental design, automated scoring, matched comparisons, failure analysis, regression testing, cost-sensitive evaluation, acceptance criteria, human-review workload |
 | Performance and parallel processing | Inference profiling, GPU pipeline optimisation, multithreading, multiprocessing |
-| Software and data engineering | Linux (Ubuntu), Make, Git, Docker, AWS, Google Cloud, Apache Spark, PySpark SQL, automated testing, continuous integration |
+| Software and data engineering | Linux (Ubuntu), Make, Git, Docker, AWS (including Lambda), Google Cloud, Apache Spark, PySpark SQL, automated testing, continuous integration |
 | AI-assisted engineering | Codex, Claude Code, repository governance, task routing, context selection, code retrieval, session analysis, executable checks, deterministic replay, cross-language tests |
 | Interdisciplinary work | Game theory, social choice theory, mathematical finance, scientific modelling, technical education, technical writing in TeX and LaTeX |
 
